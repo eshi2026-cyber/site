@@ -1,0 +1,870 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ethan Shi | Portfolio</title>
+    <meta
+      name="description"
+      content="A visual portfolio of Ethan Shi's projects across social impact, research, and community-building."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #eef3f8;
+        --bg-soft: #f8fbff;
+        --ink: #162235;
+        --muted: #607287;
+        --line: rgba(22, 34, 53, 0.12);
+        --card: rgba(248, 251, 255, 0.84);
+        --gold: #b69263;
+        --red: #8d6247;
+        --green: #6f878e;
+        --navy: #1f334a;
+        --shadow: 0 25px 60px rgba(20, 31, 47, 0.14);
+        --radius-lg: 32px;
+        --radius-md: 22px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        font-family: "DM Sans", sans-serif;
+        background:
+          radial-gradient(circle at top left, rgba(182, 146, 99, 0.16), transparent 24%),
+          radial-gradient(circle at 85% 8%, rgba(111, 135, 142, 0.18), transparent 20%),
+          linear-gradient(180deg, #f5f8fc 0%, #eef3f8 48%, #e6edf5 100%);
+      }
+
+      img {
+        display: block;
+        width: 100%;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      .page-shell {
+        width: min(1280px, calc(100% - 32px));
+        margin: 0 auto;
+        padding-bottom: 48px;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        padding: 18px 0;
+        backdrop-filter: blur(18px);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .brand {
+        font-family: "Fraunces", serif;
+        font-size: 1.3rem;
+        font-weight: 600;
+      }
+
+      .top-nav {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+
+      .top-nav a {
+        padding: 10px 0;
+        border-radius: 0;
+        background: transparent;
+        border: 0;
+        border-bottom: 1px solid transparent;
+      }
+
+      .top-nav a:hover,
+      .top-nav a:focus-visible {
+        border-bottom-color: var(--ink);
+      }
+
+      .hero,
+      .section {
+        margin-top: 28px;
+      }
+
+      .hero {
+        display: block;
+      }
+
+      .hero-copy,
+      .project,
+      .timeline-grid article,
+      .sources,
+      .journal-panel {
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+      }
+
+      .hero-copy {
+        padding: 18px 0 36px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .eyebrow {
+        margin: 0 0 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        font-family: "Fraunces", serif;
+        line-height: 0.98;
+      }
+
+      h1 {
+        font-size: clamp(3rem, 7vw, 5.9rem);
+        max-width: 10ch;
+      }
+
+      .hero-text,
+      .project-lead,
+      .detail-list,
+      .timeline-grid p,
+      .source-note,
+      .community-card p,
+      .journal-notes p {
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .hero-text {
+        max-width: 62ch;
+        margin: 22px 0 0;
+        font-size: 1.05rem;
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-top: 28px;
+      }
+
+      .hero-highlights {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 22px;
+      }
+
+      .hero-highlights span {
+        padding: 10px 14px;
+        border-radius: 0;
+        background: transparent;
+        border: 1px solid var(--line);
+        font-size: 0.92rem;
+        color: var(--ink);
+      }
+
+      .button {
+        padding: 14px 18px;
+        border-radius: 0;
+        border: 1px solid var(--line);
+      }
+
+      .button-solid {
+        background: var(--navy);
+        color: #f9fbff;
+      }
+
+      .button-ghost {
+        background: rgba(248, 251, 255, 0.72);
+      }
+
+      .section {
+        padding: 32px 0;
+        border-radius: 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 18px;
+        margin-bottom: 24px;
+      }
+
+      .section-heading h2 {
+        font-size: clamp(2rem, 4vw, 3.4rem);
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 20px;
+      }
+
+      .about-copy,
+      .about-card {
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+        border-radius: 0;
+      }
+
+      .about-copy {
+        padding: 0 24px 0 0;
+        border-right: 1px solid var(--line);
+      }
+
+      .about-copy p + p {
+        margin-top: 16px;
+      }
+
+      .about-sidebar {
+        display: grid;
+        gap: 16px;
+      }
+
+      .about-card {
+        padding: 0 0 18px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .about-card h3 {
+        font-size: 1.45rem;
+        margin-bottom: 12px;
+      }
+
+      .about-list {
+        display: grid;
+        gap: 10px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .project-copy p,
+      .source-list a {
+        line-height: 1.65;
+      }
+
+      .project-detail {
+        display: grid;
+        gap: 22px;
+      }
+
+      .project {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 28px;
+        padding: 30px;
+        border-radius: 0;
+        border-top: 1px solid var(--line);
+        padding-left: 0;
+        padding-right: 0;
+      }
+
+      .project-copy h2 {
+        font-size: clamp(2.4rem, 4vw, 4.2rem);
+        margin-bottom: 14px;
+      }
+
+      .project-lead {
+        font-size: 1.1rem;
+        margin-bottom: 18px;
+      }
+
+      .meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+
+      .meta-row span {
+        padding: 10px 14px;
+        border-radius: 0;
+        background: transparent;
+        border: 1px solid var(--line);
+        font-size: 0.93rem;
+      }
+
+      .detail-list {
+        padding-left: 18px;
+      }
+
+      .detail-list li + li {
+        margin-top: 8px;
+      }
+
+      .project-gallery {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0;
+        align-content: start;
+      }
+
+      .gallery-item,
+      .community-card {
+        border: 0;
+        padding: 0;
+        margin: 0;
+        overflow: hidden;
+        border-radius: 0;
+        background: #dbe5ef;
+        min-height: 340px;
+      }
+
+      .gallery-item {
+        cursor: zoom-in;
+      }
+
+      .gallery-item img {
+        height: 100%;
+        object-fit: cover;
+        transition: transform 220ms ease;
+      }
+
+      .gallery-item:hover img,
+      .gallery-item:focus-visible img {
+        transform: scale(1.03);
+      }
+
+      .community-card {
+        padding: 22px;
+        background:
+          linear-gradient(180deg, rgba(248, 251, 255, 0.92), rgba(227, 236, 245, 0.96)),
+          #e6edf5;
+        border: 1px solid var(--line);
+      }
+
+      .community-label {
+        margin: 0;
+        color: var(--red);
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        font-size: 0.72rem;
+      }
+
+      .community-card h3 {
+        font-size: 2rem;
+        margin-top: 10px;
+      }
+
+      .journal-panel {
+        border-radius: 0;
+        padding: 0;
+        display: grid;
+        gap: 16px;
+        align-content: start;
+      }
+
+      .journal-cover {
+        min-height: 320px;
+        border-radius: 0;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background:
+          linear-gradient(135deg, rgba(31, 51, 74, 0.96), rgba(111, 135, 142, 0.88)),
+          #1f334a;
+        color: #f7fbff;
+      }
+
+      .journal-cover p,
+      .journal-cover span {
+        margin: 0;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-size: 0.76rem;
+      }
+
+      .journal-cover h3 {
+        font-size: clamp(2rem, 3vw, 3rem);
+        line-height: 1.05;
+      }
+
+      .journal-notes {
+        display: grid;
+        gap: 12px;
+      }
+
+      .journal-notes div {
+        padding: 18px;
+        border-radius: 0;
+        background: transparent;
+        border: 1px solid var(--line);
+      }
+
+      .journal-notes strong {
+        display: block;
+        margin-bottom: 8px;
+      }
+
+      .source-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-top: 20px;
+      }
+
+      .text-link {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      .timeline-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .timeline-grid article {
+        padding: 24px;
+        border-radius: 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .timeline-grid span {
+        display: inline-block;
+        margin-bottom: 14px;
+        color: var(--red);
+        font-weight: 700;
+      }
+
+      .source-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .source-list a {
+        padding: 14px 16px;
+        border-radius: 0;
+        background: rgba(248, 251, 255, 0.74);
+        border: 1px solid var(--line);
+        word-break: break-word;
+      }
+
+      .source-note {
+        margin-top: 18px;
+      }
+
+      .lightbox {
+        width: min(1000px, calc(100% - 24px));
+        border: 0;
+        padding: 16px;
+        border-radius: 28px;
+        background: rgba(18, 29, 44, 0.94);
+      }
+
+      .lightbox::backdrop {
+        background: rgba(13, 22, 34, 0.74);
+      }
+
+      .lightbox img {
+        max-height: 80vh;
+        object-fit: contain;
+        border-radius: 0;
+      }
+
+      .lightbox-close {
+        display: inline-flex;
+        margin-left: auto;
+        margin-bottom: 12px;
+        padding: 10px 14px;
+        border-radius: 0;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+      }
+
+      @media (max-width: 1080px) {
+        .project,
+        .about-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .about-copy {
+          padding-right: 0;
+          padding-bottom: 20px;
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+
+        .timeline-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .page-shell {
+          width: min(100% - 20px, 1280px);
+        }
+
+        .hero-copy,
+        .section,
+        .project {
+          padding-top: 22px;
+          padding-bottom: 22px;
+        }
+
+        .site-header {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .project-gallery {
+          grid-template-columns: 1fr;
+        }
+
+        h1 {
+          max-width: 100%;
+        }
+
+        .section-heading {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#top">Ethan Shi</a>
+        <nav class="top-nav" aria-label="Primary">
+          <a href="#top">Home</a>
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+        </nav>
+      </header>
+
+      <main id="top">
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">Home</p>
+            <h1>Ethan Shi</h1>
+            <p class="hero-text">
+              Ethan Shi is a student founder, researcher, and community builder focused on using
+              technology, education, and cross-cultural collaboration to create practical public
+              impact.
+            </p>
+            <div class="hero-highlights">
+              <span>Founder · Technology For Good</span>
+              <span>Co-Founder · California Mei Tea</span>
+              <span>JRHS Published Author</span>
+            </div>
+            <div class="hero-actions">
+              <a class="button button-solid" href="#about">About Ethan</a>
+              <a class="button button-ghost" href="#projects">View Projects</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="about" aria-labelledby="about-title">
+          <div class="section-heading">
+            <p class="eyebrow">About</p>
+            <h2 id="about-title">A profile in research, leadership, and community impact.</h2>
+          </div>
+          <div class="about-grid">
+            <div class="about-copy">
+              <p class="project-lead">
+                Ethan Shi is a student leader working at the intersection of public service,
+                entrepreneurship, research, and digital strategy.
+              </p>
+              <p class="hero-text" style="margin-top: 0">
+                His work often begins with a practical question: how can an idea become something
+                people can actually use? That question has led him to build digital literacy
+                programming for seniors, co-create an international cultural initiative, and study
+                how communication and marketing shape engagement in real communities.
+              </p>
+              <p class="hero-text" style="margin-top: 0">
+                His work is centered on projects that combine thoughtful systems, clear
+                communication, and real-world execution. Whether he is organizing a team,
+                designing educational materials, or writing research, the focus remains on making
+                the work both rigorous and useful.
+              </p>
+            </div>
+            <div class="about-sidebar">
+              <div class="about-card">
+                <h3>Current Focus</h3>
+                <div class="about-list">
+                  <div>Scaling social-impact programs through technology and curriculum design.</div>
+                  <div>Exploring research and strategy related to communication, marketing, and behavior.</div>
+                  <div>Building communities that connect people across age groups and cultures.</div>
+                </div>
+              </div>
+              <div class="about-card">
+                <h3>Quick Snapshot</h3>
+                <div class="about-list">
+                  <div>Based in San Diego, California.</div>
+                  <div>Founder of Technology For Good.</div>
+                  <div>Co-Founder of California Mei Tea.</div>
+                  <div>Published in the Journal of Research High School.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section project-detail" id="projects">
+          <article class="project" id="project-tech-for-good">
+            <div class="project-copy">
+              <p class="eyebrow">Technology For Good</p>
+              <h2>Technology For Good</h2>
+              <p class="project-lead">
+                A digital inclusion initiative built to help elderly seniors gain confidence with
+                everyday technology while giving students a practical way to create impact in
+                their own communities.
+              </p>
+              <div class="meta-row">
+                <span>Social Impact</span>
+                <span>Education</span>
+                <span>Community Outreach</span>
+              </div>
+              <p>
+                Public materials describe the mission as bridging the digital gap for seniors by
+                teaching essential digital skills that support independence, connection, and safe
+                participation online. The campaign also emphasizes student leadership, framing the
+                work not just as instruction, but as a community model for local problem solving.
+              </p>
+              <p>
+                The published curriculum preview shows a thoughtfully structured set of modules:
+                AI Awareness, Online Safety, Social Media, Essential Services, and Internet
+                Navigation.
+              </p>
+              <ul class="detail-list">
+                <li>Mission: build confidence with technology for elderly learners.</li>
+                <li>Delivery model: student-led programming with local community reach.</li>
+                <li>Curriculum: practical digital literacy modules supported by visual slide decks.</li>
+                <li>Public presence: campaign site with about, contact, and materials pages.</li>
+              </ul>
+              <div class="source-actions">
+                <a class="text-link" href="https://www.techforgoodcampaign.com/" target="_blank" rel="noreferrer">Campaign Site</a>
+                <a class="text-link" href="https://www.techforgoodcampaign.com/about" target="_blank" rel="noreferrer">About Page</a>
+                <a class="text-link" href="https://www.techforgoodcampaign.com/tfg-slideshows" target="_blank" rel="noreferrer">Materials</a>
+              </div>
+            </div>
+            <div class="project-gallery">
+              <button class="gallery-item" data-lightbox="./tfg-presentation-new.png" data-alt="Technology For Good workshop presentation">
+                <img
+                  src="./tfg-presentation-new.png"
+                  alt="Technology For Good workshop presentation"
+                />
+              </button>
+            </div>
+          </article>
+
+          <article class="project" id="project-jrhs">
+            <div class="project-copy">
+              <p class="eyebrow">Research</p>
+              <h2>JRHS Research Publication</h2>
+              <p class="project-lead">
+                <em>The Impact of Social Media Marketing on Consumer Engagement for Small to
+                Medium-Sized Enterprises</em> was listed by the Journal of Research High School as
+                published in June 2025.
+              </p>
+              <div class="meta-row">
+                <span>Research</span>
+                <span>Marketing Analysis</span>
+                <span>Published June 2025</span>
+              </div>
+              <p>
+                According to the JRHS article listing, the paper analyzes three fitness brands:
+                Gymshark, Alphalete, and Nimble Activewear. The research compares their social
+                media approaches through content creation, posting frequency and timing, and
+                user-generated content in order to evaluate consumer engagement.
+              </p>
+              <p>
+                The summary highlights a clear comparative lens. Gymshark is presented as the
+                strongest example of community-driven engagement and brand trust, while
+                Alphalete's influencer-heavy strategy is described as effective for reach but more
+                exposed to credibility and long-term retention risks.
+              </p>
+              <ul class="detail-list">
+                <li>Publication: Journal of Research High School.</li>
+                <li>School listed: La Jolla Country Day School.</li>
+                <li>Focus: platform strategy, engagement patterns, and brand trust.</li>
+                <li>Method: comparative analysis using Instagram and TikTok examples.</li>
+              </ul>
+              <div class="source-actions">
+                <a class="text-link" href="https://www.journalresearchhs.org/new" target="_blank" rel="noreferrer">JRHS New Articles</a>
+                <a class="text-link" href="https://www.journalresearchhs.org/" target="_blank" rel="noreferrer">JRHS Home</a>
+                <a class="text-link" href="https://www.journalresearchhs.org/_files/ugd/ebf144_80d54fdfe33b4090bd154ac61b6e83a8.pdf" target="_blank" rel="noreferrer">Linked PDF</a>
+              </div>
+            </div>
+            <div class="journal-panel">
+              <div class="journal-cover">
+                <p>Journal of Research High School</p>
+                <h3>The Impact of Social Media Marketing on Consumer Engagement for SMEs</h3>
+                <span>June 2025</span>
+              </div>
+              <div class="journal-notes">
+                <div>
+                  <strong>Research Question</strong>
+                  <p>How do different social media strategies affect engagement, loyalty, and trust?</p>
+                </div>
+                <div>
+                  <strong>Brands Compared</strong>
+                  <p>Gymshark, Alphalete, and Nimble Activewear.</p>
+                </div>
+                <div>
+                  <strong>Takeaway</strong>
+                  <p>Community-centered content performs more sustainably than reach alone.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project" id="project-mei-tea">
+            <div class="project-copy">
+              <p class="eyebrow">California Mei Tea</p>
+              <h2>California Mei Tea</h2>
+              <p class="project-lead">
+                A nonprofit community project described publicly as an international organization
+                centered in Hunan, China and California.
+              </p>
+              <div class="meta-row">
+                <span>Brand + Community</span>
+                <span>International</span>
+                <span>Nonprofit</span>
+              </div>
+              <p>
+                The strongest public details available appear through the project’s Linktree and
+                shared links. The organization is presented as both a visual brand and a community
+                hub, with public entry points for ordering, joining the club, accessing a Discord
+                community, and opening shared materials on Google Drive.
+              </p>
+              <p>
+                Even with limited publicly crawlable text, the structure of the links suggests a
+                project that blends identity, outreach, and community-building.
+              </p>
+              <ul class="detail-list">
+                <li>Positioning: nonprofit international organization.</li>
+                <li>Geography: Hunan, China and California.</li>
+                <li>Public touchpoints: club, Discord, ordering, and shared project files.</li>
+                <li>Strength: cohesive community-first presentation across multiple channels.</li>
+              </ul>
+              <div class="source-actions">
+                <a class="text-link" href="https://linktr.ee/meitea" target="_blank" rel="noreferrer">Linktree</a>
+                <a class="text-link" href="https://www.instagram.com/california_meitea/" target="_blank" rel="noreferrer">Instagram</a>
+                <a class="text-link" href="https://californiameitea.wixsite.com/website" target="_blank" rel="noreferrer">Website</a>
+              </div>
+            </div>
+            <div class="project-gallery">
+              <button class="gallery-item" data-lightbox="./mei-tea-new.png" data-alt="California Mei Tea product image">
+                <img
+                  src="./mei-tea-new.png"
+                  alt="California Mei Tea product image"
+                />
+              </button>
+            </div>
+          </article>
+        </section>
+
+        <section class="section" id="contact" aria-labelledby="contact-title">
+          <div class="section-heading">
+            <p class="eyebrow">Contact</p>
+            <h2 id="contact-title">For partnerships, research, and collaboration.</h2>
+          </div>
+          <div class="about-grid">
+            <div class="about-copy">
+              <p class="project-lead">
+                Ethan Shi is open to conversations around nonprofit partnerships, student-led
+                initiatives, research opportunities, and community-focused technology work.
+              </p>
+              <p class="hero-text" style="margin-top: 0">
+                Based in San Diego, his work centers on projects that connect education,
+                entrepreneurship, and public impact. The best way to reach him is through the
+                links below.
+              </p>
+            </div>
+            <div class="about-sidebar">
+              <div class="about-card">
+                <h3>Reach Out</h3>
+                <div class="about-list">
+                  <div><a class="text-link" href="mailto:support@techforgoodcampaign.com">support@techforgoodcampaign.com</a></div>
+                  <div><a class="text-link" href="https://www.linkedin.com/in/ethan-shi-a952bb2bb/" target="_blank" rel="noreferrer">LinkedIn</a></div>
+                  <div><a class="text-link" href="https://www.techforgoodcampaign.com/" target="_blank" rel="noreferrer">Technology For Good</a></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <dialog class="lightbox" id="lightbox">
+      <button class="lightbox-close" id="lightbox-close" aria-label="Close image">Close</button>
+      <img id="lightbox-image" src="" alt="" />
+    </dialog>
+
+    <script>
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImage = document.getElementById("lightbox-image");
+      const lightboxClose = document.getElementById("lightbox-close");
+      const galleryItems = document.querySelectorAll("[data-lightbox]");
+
+      galleryItems.forEach((item) => {
+        item.addEventListener("click", () => {
+          lightboxImage.src = item.dataset.lightbox;
+          lightboxImage.alt = item.dataset.alt || "";
+          lightbox.showModal();
+        });
+      });
+
+      lightboxClose.addEventListener("click", () => {
+        lightbox.close();
+      });
+
+      lightbox.addEventListener("click", (event) => {
+        const bounds = lightbox.getBoundingClientRect();
+        const clickedOutside =
+          event.clientX < bounds.left ||
+          event.clientX > bounds.right ||
+          event.clientY < bounds.top ||
+          event.clientY > bounds.bottom;
+
+        if (clickedOutside) {
+          lightbox.close();
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && lightbox.open) {
+          lightbox.close();
+        }
+      });
+    </script>
+  </body>
+</html>
